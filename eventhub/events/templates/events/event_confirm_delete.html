@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Confirm Deletion</h4>
+        <p>Are you sure you want to delete the event: <strong>{{ event.title }}</strong>?</p>
+        <hr>
+        <p class="mb-0">This action cannot be undone.</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete It</button>
+        <a href="{% url 'organizer_dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center my-5">
+    <h1 class="mb-3">Welcome to Campus EventHub 🎉</h1>
+    <p class="lead mb-5">Your one-stop platform to discover, register, and manage campus events.</p>
+
+    <!-- Main CTA Cards -->
+    <div class="row justify-content-center g-4 mb-5">
+        <!-- Student Card -->
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                    <i class="bi bi-person-fill" style="font-size: 2rem; color: #ff6b6b;"></i>
+                    <h5 class="card-title mt-3">Get Started as Student</h5>
+                    <p class="card-text">Sign up and start exploring campus events tailored for students.</p>
+                    <a href="{% url 'student_signup' %}" class="btn btn-outline-primary mt-2 w-100">Get Started</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Organizer Card -->
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                    <i class="bi bi-person-badge-fill" style="font-size: 2rem; color: #20c997;"></i>
+                    <h5 class="card-title mt-3">Get Started as Organizer</h5>
+                    <p class="card-text">Create and manage events effortlessly for your campus community.</p>
+                    <a href="{% url 'organizer_signup' %}" class="btn btn-outline-success mt-2 w-100">Get Started</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browse Events Card -->
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                    <i class="bi bi-calendar-event" style="font-size: 2rem; color: #ffd32a;"></i>
+                    <h5 class="card-title mt-3">Browse Events</h5>
+                    <p class="card-text">Explore upcoming events and join the ones that is interesting for you.</p>
+                    <a href="{% url 'event_list_public' %}" class="btn btn-outline-warning mt-2 w-100">Browse</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features & Benefits Section -->
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Why Choose Campus EventHub?</h2>
+        <p class="text-center mb-5 lead">Campus EventHub makes campus life easy and fun with streamlined event management, personalized recommendations, and community engagement.</p>
+        <div class="row g-4 justify-content-center">
+            <!-- Feature 1 -->
+            <div class="col-md-4 text-center">
+                <i class="bi bi-speedometer2" style="font-size: 2.5rem; color: #ff6b6b;"></i>
+                <h5 class="mt-3">Easy Event Discovery</h5>
+                <p>Quickly find events based on your interests and get notified about updates.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-md-4 text-center">
+                <i class="bi bi-check2-circle" style="font-size: 2.5rem; color: #ffd32a;"></i>
+                <h5 class="mt-3">Seamless Registration</h5>
+                <p>Register for events in just a few clicks and track your participation history easily.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="col-md-4 text-center">
+                <i class="bi bi-bar-chart-fill" style="font-size: 2.5rem; color: #ff6b6b;"></i>
+                <h5 class="mt-3">Organizers Dashboard</h5>
+                <p>Manage your events efficiently with analytics and attendee insights.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="col-md-4 text-center">
+                <i class="bi bi-shield-lock-fill" style="font-size: 2.5rem; color: #20c997;"></i>
+                <h5 class="mt-3">Secure & Reliable</h5>
+                <p>Your data is safe, and the platform is reliable for all campus activities.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ {% comment %} {% extends "base.html" %}
+
+ {% block content %}
+
+  <div class="text-center">
+    <h1>Welcome to Campus EventHub 🎉</h1>
+    <p class="lead">Your one-stop platform to discover, register, and manage campus events.</p>
+    <a href="{% url 'event_list_public' %}" class="btn btn-primary">Browse Events</a>
+    <a href="{% url 'custom_login' %}" class="btn btn-success">Login</a>
+
+  
+ {% endblock %} {% endcomment %}
+ 

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="display-4">Organizer Dashboard</h1>
+    <p class="lead">Manage the events created by you.</p>
+
+    <a href="{% url 'event_create' %}" class="btn btn-primary mb-4">
+        + Create New Event
+    </a>
+    {% comment %} <a href="{% url 'event_list_public' %}" class="btn btn-primary mb-4">
+        View Events
+    </a> {% endcomment %}
+    {% comment %} <a href="{% url 'custom_logout' %}" class="btn btn-primary mb-4">
+        Log out
+    </a> {% endcomment %}
+
+    {% include 'events/organizer_dashboard_events.html' %}  
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+<h2>Organizer Dashboard</h2>
+<p>Welcome{{ user.username}}! You are a Event Organzier</p>
+<a href="{% url 'custom_logout' %}">Logout</a>
+
+
+{% endblock %}  {% endcomment %}

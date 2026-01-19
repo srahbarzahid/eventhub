@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <a href="{% url 'event_list_public' %}" class="btn btn-outline-primary btn-sm mb-4">
+                &laquo; Back to All Events
+            </a>
+
+            <div class="card shadow-lg mb-4">
+                <div class="card-body">
+                    <h1 class="card-title text-primary">{{ event.title }}</h1>
+                    <p class="lead text-muted">{{ event.category }}</p>
+                    
+                    <hr>
+
+                    <p>
+                        <i class="bi bi-calendar-event me-2"></i> 
+                        <strong>Date:</strong> {{ event.date|date:"F d, Y" }}
+                    </p>
+                    <p>
+                        <i class="bi bi-clock me-2"></i> 
+                        <strong>Time:</strong> {{ event.time|time:"h:i A" }}
+                    </p>
+                    <p>
+                        <i class="bi bi-geo-alt me-2"></i> 
+                        <strong>Venue:</strong> {{ event.venue }}
+                    </p>
+                    <p>
+                        <i class="bi bi-person me-2"></i> 
+                        <strong>Organizer:</strong> {{ event.organizer.username|default:"Admin" }}
+                    </p>
+                    
+                    <hr>
+                    
+                    <h4>Description</h4>
+                    <p>{{ event.description|linebreaks }}</p>
+                    
+                    {# 🔑 CRITICAL DAY 8 INTEGRATION: Registration Buttons #}
+                    <div class="mt-4 pt-3 border-top">
+                        {% if user.is_authenticated and user.is_student %}
+                            {% if is_registered %}
+                                <a href="{% url 'toggle_registration' event_pk=event.pk %}" class="btn btn-lg btn-warning">
+                                    <i class="bi bi-x-circle-fill"></i> Unregister
+                                </a>
+                                <p class="text-success mt-2">You are registered for this event!</p>
+                            {% else %}
+                                <a href="{% url 'toggle_registration' event_pk=event.pk %}" class="btn btn-lg btn-success">
+                                    <i class="bi bi-check-circle-fill"></i> Register Now
+                                </a>
+                                <p class="text-muted mt-2">Click to secure your spot.</p>
+                            {% endif %}
+                        {% elif user.is_authenticated and user.is_organizer %}
+                            <p class="text-info">Organizers cannot register for events.</p>
+                            <a href="{% url 'participant_list' event_pk=event.pk %}" class="btn btn-sm btn-info">
+                                View Participants
+                            </a>
+                        {% else %}
+                            <div class="alert alert-info" role="alert">
+                                <a href="{% url 'custom_login' %}" class="alert-link">Log in</a> to register for this event.
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

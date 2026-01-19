@@ -1,0 +1,396 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus EventHub{% endblock %}</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Campus EventHub</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'custom_login' %}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'student_signup' %}">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="container mt-4">
+        {# 🔑 CRITICAL FIX: Django Message Loop #}
+        {% if messages %}
+            {% for message in messages %}
+                {# Use 'alert-{{ message.tags }}' for Bootstrap styling (e.g., alert-success) #}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        {# All other app content is loaded here #}
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> {% endcomment %}
+
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus EventHub{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        main {
+            flex: 1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: #2c2c54; /* deep purple/navy */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 400; /* light */
+            font-size: 1.25rem;
+            color: #f1f1f1 !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-brand i {
+            font-size: 1.6rem;
+            color: #ff6b6b; /* coral accent */
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar-brand:hover i {
+            transform: rotate(15deg) scale(1.2);
+            color: #ffd32a; /* highlight on hover */
+        }
+
+        .nav-link {
+            color: #d1d1d1 !important;
+            margin: 0 8px;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+        }
+
+        /* Apply underline only to links that are NOT dropdowns */
+        .nav-link:not(.dropdown-toggle)::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #ff6b6b;
+            transition: width 0.3s;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .nav-link:not(.dropdown-toggle):hover {
+            color: #ff6b6b !important;
+        }
+
+        .nav-link:not(.dropdown-toggle):hover::after {
+            width: 100%;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #2c2c54;
+            color: #f1f1f1;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            letter-spacing: 0.4px;
+        }
+
+        footer a {
+            color: #ff6b6b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #ffd32a;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-calendar-event-fill"></i>
+                Campus EventHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'event_list_public' %}">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'custom_login' %}">Login</a></li>
+                    <li class="nav-item dropdown">
+                       <a class="nav-link dropdown-toggle" href="#" id="registerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Register
+                       </a>
+                       <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="registerDropdown">
+                           <li><a class="dropdown-item" href="{% url 'student_signup' %}">Student</a></li>
+                           <li><a class="dropdown-item" href="{% url 'organizer_signup' %}">Organizer</a></li>
+                      </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="container my-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-1">© {{ now|date:"Y" }} Campus EventHub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+  {% endcomment %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus EventHub{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        main {
+            flex: 1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: #2c2c54; /* deep purple/navy */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 400;
+            font-size: 1.25rem;
+            color: #f1f1f1 !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-brand i {
+            font-size: 1.6rem;
+            color: #ff6b6b;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar-brand:hover i {
+            transform: rotate(15deg) scale(1.2);
+            color: #ffd32a;
+        }
+
+        .nav-link {
+            color: #d1d1d1 !important;
+            margin: 0 8px;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+        }
+
+        .nav-link:not(.dropdown-toggle)::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #ff6b6b;
+            transition: width 0.3s;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .nav-link:not(.dropdown-toggle):hover {
+            color: #ff6b6b !important;
+        }
+
+        .nav-link:not(.dropdown-toggle):hover::after {
+            width: 100%;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #2c2c54;
+            color: #f1f1f1;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            letter-spacing: 0.4px;
+        }
+
+        footer a {
+            color: #ff6b6b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #ffd32a;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'logo_logout' %}">
+              <i class="bi bi-mortarboard-fill"></i> Campus EventHub
+            </a>
+
+
+
+            {% if user.is_authenticated and user.is_student %}
+                <!--  Show only Logout for logged-in student -->
+                <div class="d-flex ms-auto align-items-center gap-3">
+                    <span class="text-light small">
+                        <i class="bi bi-person-circle text-warning me-1"></i>   
+                        <strong>{{ user.first_name|default:user.username }}</strong>
+                    </span>
+                    <a href="{% url 'custom_logout' %}" class="btn btn-outline-light btn-sm">Logout</a>
+                </div>
+            {% elif user.is_authenticated and user.is_organizer %}
+                <!--  Show only Logout for logged-in organizer -->
+                <div class="d-flex ms-auto align-items-center gap-3">
+                    <span class="text-light small">
+                        <i class="bi bi-person-circle text-warning me-1"></i>   
+                        <strong>{{ user.first_name|default:user.username }}</strong>
+                    </span>
+                    <a href="{% url 'custom_logout' %}" class="btn btn-outline-light btn-sm">Logout</a>
+                </div>
+            {% else %}
+                <!--  Show full menu for visitors or others -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'event_list_public' %}">Events</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'custom_login' %}">Login</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="registerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Register
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="registerDropdown">
+                                <li><a class="dropdown-item" href="{% url 'student_signup' %}">Student</a></li>
+                                <li><a class="dropdown-item" href="{% url 'organizer_signup' %}">Organizer</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="container my-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container d-flex justify-content-between align-items-center">
+        <p class="mb-0">© {{ now|date:"Y" }} Campus EventHub. All Rights Reserved.</p>
+        {% comment %} <a href="{% url 'admin:login' %}" class="small">Admin Login</a> {% endcomment %}
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

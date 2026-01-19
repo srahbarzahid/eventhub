@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ user.username }}'s Dashboard
+{% endblock %}
+
+{% block content %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6">Welcome back, {{ user.first_name|default:user.username }}!</h1>
+            <p class="lead text-muted">Your centralized hub for all campus events.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Browse All Events</h5>
+                    <p class="card-text">Discover upcoming workshops, seminars, and festivals.</p>
+                    <a href="{% url 'event_list_public' %}" class="btn btn-primary btn-sm">Browse Events &raquo;</a> 
+                </div>
+            </div>
+        </div>
+
+        {% comment %} <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card shadow-sm border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">My Registered Events</h5>
+                    <p class="card-text">View events you've signed up for and check your attendance status.</p>
+                    <a href="#" class="btn btn-success btn-sm disabled">View Registrations (Day 8)</a>
+                </div>
+            </div>
+        </div> {% endcomment %}
+
+        {% comment %} <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card shadow-sm border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">Account Settings</h5>
+                    <p class="card-text">Update your profile information and password.</p>
+                    <a href="{% url 'custom_logout' %}" class="btn btn-secondary btn-sm">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div> {% endcomment %}
+    
+    <hr>
+    
+    <h3 class="mt-4">My Event Status</h3>
+    <p>Your registered events and attendance:</p>
+    {% if registrations %}
+    <ul class="list-group shadow-sm">
+        {% for registration in registrations %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    {# Access event details via the registration object #}
+                    <strong>{{ registration.event.title }}</strong>
+                    <br>
+                    <small class="text-muted">
+                        <i class="bi bi-calendar-event"></i> {{ registration.event.date|date:"F d, Y" }} 
+                        <span class="mx-2">|</span> 
+                        <i class="bi bi-clock"></i> {{ registration.event.time|time:"h:i A" }} 
+                    </small>
+                </div>
+                
+                {# 🔑 NEW LOGIC: Display Attendance Status #}
+                <div>
+                    {% if registration.attended %}
+                        <span class="badge bg-success me-3">Attendance Confirmed</span>
+                    {% else %}
+                        <span class="badge bg-secondary me-3">Registration Active</span>
+                    {% endif %}
+                    
+                    {% comment %} {# Link back to the public list page where the Unregister button is active #}
+                    <a href="{% url 'event_detail_public' event_pk=registration.event.pk %}" class="btn btn-sm btn-outline-info">
+                        View Details
+                    </a> {% endcomment %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-info mt-3" role="alert">
+        You are not currently registered for any **upcoming** events.
+    </div>
+{% endif %}
+
+{% endblock %}

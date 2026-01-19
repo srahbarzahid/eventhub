@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Upcoming Events{% endblock %}
+
+{% block content %}
+    <h1 class="display-4 mb-4">Upcoming Campus Events 🗓️</h1>
+    <p class="lead text-muted">Discover and register for the latest workshops, talks, and festivals.</p>
+    
+    <hr>
+    {% if request.user.is_authenticated and request.user.is_student %}
+      <a href="{% url 'student_dashboard' %}" class="btn btn-outline-secondary btn-sm mb-3">
+                &laquo; Back to Dashboard
+       </a>
+      {% comment %} <a href="{% url 'student_dashboard' %}" class="btn btn-secondary btn-sm">Dashboard</a> {% endcomment %}
+    {% endif %}
+
+    <div class="row">
+        {% if events %}
+            {% for event in events %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        
+                        {# Display Image if Available #}
+                        {% comment %} {% if event.image %}
+                            {# 🔑 CHANGE: Reduced image height from 200px to 150px #}
+                            <img src="{{ event.image.url }}" class="card-img-top" alt="{{ event.title }}" style="height: 150px; object-fit: cover;">
+                        {% else %}
+                            {# CHANGE: Reduced placeholder height to 150px #}
+                            <div class="card-img-top bg-light text-center p-4" style="height: 150px;">
+                                <p class="small text-muted mb-0">Event Image Not Available</p>
+                            </div>
+                        {% endif %} {% endcomment %}
+
+                        <div class="card-body d-flex flex-column py-3"> {# 🔑 CHANGE: Reduced padding on card body (py-3) #}
+                            <h5 class="card-title text-primary">{{ event.title|truncatechars:35 }}</h5> {# Optional: Truncate title too #}
+                            <p class="card-text mb-1">
+                                <strong>Date:</strong> {{ event.date|date:"F d, Y" }}
+                            </p>
+                            <p class="card-text mb-1">
+                                <strong>Time:</strong> {{ event.time|time:"h:i A" }}
+                            </p>
+                            <p class="card-text mb-2">
+                                <strong>Venue:</strong> {{ event.venue|truncatechars:30 }}
+                            </p>
+                            
+                            {# 🔑 CHANGE: Truncated description from 100 characters to 60 characters #}
+                            <p class="card-text text-muted small mt-auto">{{ event.description|truncatechars:60 }}</p>
+
+                            <div class="mt-2"> {# Reduced margin on the button section #}
+                                {% if request.user.is_authenticated and request.user.is_student %}
+                                     <a href="{% url 'event_detail_public' event_pk=event.pk %}" class="btn btn-sm btn-outline-secondary">
+                                      View Details
+                                     </a>
+                                    {# 🔑 NEW LOGIC: Check if the event ID is in the list provided by the view #}
+                                    {% if event.pk in registered_event_ids %}
+                                    {# Student is registered: Show UNREGISTER button #}
+                                    <a href="{% url 'toggle_registration' event_pk=event.pk %}" class="btn btn-warning btn-sm">Unregister</a>
+                                    {% else %}
+                                    {# Student is NOT registered: Show REGISTER button #}
+                                    <a href="{% url 'toggle_registration' event_pk=event.pk %}" class="btn btn-success btn-sm">Register Now</a>
+                                    {% endif %}
+                                    
+                                
+                                {% elif request.user.is_authenticated and request.user.is_organizer %}
+                                {# Organizer sees a management link #}
+                                <a href="{% url 'participant_list' event_pk=event.pk %}" class="btn btn-secondary btn-sm">View Participants</a>
+                                {% else %}
+                                     {# Public user sees a login prompt #}
+                                    <a href="{% url 'custom_login' %}" class="btn btn-secondary btn-sm">Log In to Register</a>
+                                {% endif %}
+                            </div>
+                            
+                        </div>
+
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No upcoming events are currently scheduled. Please check back later!
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
